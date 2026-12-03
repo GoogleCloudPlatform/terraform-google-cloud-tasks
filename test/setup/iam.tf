@@ -16,6 +16,7 @@
 
 locals {
   int_required_roles = [
+    "roles/appengine.appViewer",
     "roles/iam.serviceAccountAdmin",
     "roles/iam.serviceAccountUser",
     "roles/resourcemanager.projectIamAdmin",
