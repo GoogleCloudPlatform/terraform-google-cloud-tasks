@@ -12,31 +12,30 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-package multiple_buckets
+package cloud_tasks_queue_with_iam_policy
 
 import (
 	"testing"
 
 	"github.com/GoogleCloudPlatform/cloud-foundation-toolkit/infra/blueprint-test/pkg/gcloud"
 	"github.com/GoogleCloudPlatform/cloud-foundation-toolkit/infra/blueprint-test/pkg/tft"
-	"github.com/GoogleCloudPlatform/cloud-foundation-toolkit/infra/blueprint-test/pkg/utils"
 	"github.com/stretchr/testify/assert"
 )
 
-func TestCloudTasksQueueWithIamMember(t *testing.T) {
+func TestCloudTasksQueueWithIamPolicy(t *testing.T) {
 	example := tft.NewTFBlueprintTest(t)
 
 	example.DefineVerify(func(assert *assert.Assertions) {
 		example.DefaultVerify(assert)
 
 		id := example.GetStringOutput("id")
-		services := gcloud.Run(t, "services list", gcloud.WithCommonArgs([]string{"--id", id, "--format", "json"})).Array()
+		assert.NotEmpty(id, "queue id should not be empty")
 
 		etag := example.GetStringOutput("etag")
-		services := gcloud.Run(t, "services list", gcloud.WithCommonArgs([]string{"--etag", etag, "--format", "json"})).Array()
+		assert.NotEmpty(etag, "IAM policy etag should not be empty")
 
-		match := utils.GetFirstMatchResult(t, services, "config.name", "storage.googleapis.com")
-		assert.Equal("ENABLED", match.Get("state").String(), "storage service should be enabled")
+		queue := gcloud.Runf(t, "tasks queues describe %s", id)
+		assert.Equal("RUNNING", queue.Get("state").String(), "queue should be in RUNNING state")
 	})
 	example.Test()
 }
