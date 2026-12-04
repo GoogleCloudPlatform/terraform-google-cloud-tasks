@@ -8,6 +8,18 @@ and this project adheres to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 This changelog is generated automatically based on [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/).
 
+## [0.5.0](https://github.com/GoogleCloudPlatform/terraform-google-cloud-tasks/compare/v0.4.0...v0.5.0) (2026-12-04)
+
+
+### Features
+
+* **deps:** Update Terraform google to v8 ([#20](https://github.com/GoogleCloudPlatform/terraform-google-cloud-tasks/issues/20)) ([94288ae](https://github.com/GoogleCloudPlatform/terraform-google-cloud-tasks/commit/94288aeb251ff8f26a8a1992c66e0bdfaf8a52e5))
+
+
+### Bug Fixes
+
+* add missing trailing newlines and fix Cloud Build integration tests ([#31](https://github.com/GoogleCloudPlatform/terraform-google-cloud-tasks/issues/31)) ([e18e575](https://github.com/GoogleCloudPlatform/terraform-google-cloud-tasks/commit/e18e5759a5c46da788adf6908d3d82f428e3f18f))
+
 ## [0.4.0](https://github.com/GoogleCloudPlatform/terraform-google-cloud-tasks/compare/v0.3.0...v0.4.0) (2026-02-11)
 
 

@@ -24,6 +24,6 @@ terraform {
   }
 
   provider_meta "google" {
-    module_name = "blueprints/terraform/cloud-tasks/v0.4.0"
+    module_name = "blueprints/terraform/cloud-tasks/v0.5.0"
   }
 }
