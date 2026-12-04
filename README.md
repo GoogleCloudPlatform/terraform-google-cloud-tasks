@@ -10,7 +10,7 @@ Basic usage of this module is as follows:
 ```hcl
 module "cloud_tasks" {
   source  = "terraform-google-modules/cloud-tasks/google"
-  version = "~> 0.4"
+  version = "~> 0.5"
 
   project_id  = "<PROJECT ID>"
   bucket_name = "gcs-test-bucket"
